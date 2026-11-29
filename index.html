@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ASCII FACE</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            ASCII<span>FACE</span>
+        </div>
+
+        <p class="subtitle">
+            VIDEO → ASCII PORTRAIT
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <!-- ASCII VIDEO FRAME -->
+
+        <section class="screen-section">
+
+            <div class="ascii-frame">
+
+                <!--
+                    No video file is included here.
+                    The visitor selects their own video.
+                -->
+
+                <video
+                    id="video"
+                    muted
+                    playsinline
+                    preload="metadata">
+                </video>
+
+                <canvas id="asciiCanvas"></canvas>
+
+
+                <!-- Message shown before video selection -->
+
+                <div
+                    id="startMessage"
+                    class="start-message">
+
+                    <div class="start-symbol">
+                        ░
+                    </div>
+
+                    <div>
+                        CHOOSE A VIDEO
+                    </div>
+
+                    <small>
+                        Your video is processed in your browser
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTROLS -->
+
+        <section class="controls">
+
+            <div class="button-row">
+
+                <button id="playBtn">
+                    ▶ PLAY
+                </button>
+
+                <button id="pauseBtn">
+                    ⏸ PAUSE
+                </button>
+
+                <button id="restartBtn">
+                    ↻ RESTART
+                </button>
+
+                <button id="fullscreenBtn">
+                    ⛶ FULLSCREEN
+                </button>
+
+            </div>
+
+
+            <!-- VIDEO UPLOAD -->
+
+            <div class="upload-box">
+
+                <label
+                    for="videoInput"
+                    class="upload-button">
+
+                    ＋ CHOOSE VIDEO
+
+                </label>
+
+                <input
+                    type="file"
+                    id="videoInput"
+                    accept="video/*">
+
+                <span id="fileName">
+                    No video selected
+                </span>
+
+            </div>
+
+
+            <!-- RESOLUTION -->
+
+            <div class="setting">
+
+                <div class="setting-title">
+
+                    <span>
+                        ASCII RESOLUTION
+                    </span>
+
+                    <span id="resolutionValue">
+                        90
+                    </span>
+
+                </div>
+
+
+                <input
+                    type="range"
+                    id="resolution"
+                    min="50"
+                    max="140"
+                    value="90">
+
+            </div>
+
+
+            <!-- ASCII STYLE -->
+
+            <div class="setting">
+
+                <div class="setting-title">
+
+                    <span>
+                        ASCII STYLE
+                    </span>
+
+                </div>
+
+
+                <div class="style-buttons">
+
+                    <button
+                        class="style-btn active"
+                        data-color="#ffffff">
+
+                        WHITE
+
+                    </button>
+
+
+                    <button
+                        class="style-btn"
+                        data-color="#00ff88">
+
+                        GREEN
+
+                    </button>
+
+
+                    <button
+                        class="style-btn"
+                        data-color="#00eaff">
+
+                        CYAN
+
+                    </button>
+
+
+                    <button
+                        class="style-btn"
+                        data-color="#ffb000">
+
+                        AMBER
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            ASCII FACE • VIDEO TO TEXT
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

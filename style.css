@@ -1,0 +1,501 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #101010 0%,
+            #050505 45%,
+            #000000 100%
+        );
+
+    color: #ffffff;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+
+    text-align: center;
+
+    padding: 35px 20px 20px;
+}
+
+
+.logo {
+    font-size:
+        clamp(30px, 6vw, 58px);
+
+    font-weight: bold;
+
+    letter-spacing: 8px;
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,0.7),
+        0 0 25px rgba(255,255,255,0.15);
+}
+
+
+.logo span {
+    opacity: 0.45;
+}
+
+
+.subtitle {
+    margin-top: 10px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    width: 100%;
+
+    max-width: 900px;
+
+    padding: 10px 20px 40px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+/* =========================
+   ASCII SCREEN
+========================= */
+
+.screen-section {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+}
+
+
+.ascii-frame {
+    width: min(90vw, 500px);
+
+    aspect-ratio: 9 / 16;
+
+    background: #000000;
+
+    border: 1px solid #333;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    box-shadow:
+        0 0 20px rgba(255,255,255,0.05),
+        0 0 60px rgba(255,255,255,0.03);
+}
+
+
+#video {
+    display: none;
+}
+
+
+#asciiCanvas {
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    background: #000;
+}
+
+
+/* =========================
+   START MESSAGE
+========================= */
+
+.start-message {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #666;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    pointer-events: none;
+}
+
+
+.start-symbol {
+    font-size: 55px;
+
+    color: #444;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,0.1);
+}
+
+
+.start-message small {
+    color: #444;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   SCANLINES
+========================= */
+
+.ascii-frame::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 3px,
+            rgba(255,255,255,0.025) 4px
+        );
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+    width: 100%;
+
+    max-width: 650px;
+
+    margin-top: 25px;
+}
+
+
+.button-row {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+}
+
+
+button {
+    background: #080808;
+
+    color: #ffffff;
+
+    border: 1px solid #444;
+
+    border-radius: 5px;
+
+    padding: 10px 18px;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+button:hover {
+    background: #171717;
+
+    border-color: #aaa;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,0.12);
+}
+
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================
+   UPLOAD
+========================= */
+
+.upload-box {
+    margin-top: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+.upload-button {
+    display: inline-block;
+
+    padding: 10px 18px;
+
+    border: 1px solid #444;
+
+    border-radius: 5px;
+
+    background: #080808;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+
+.upload-button:hover {
+    border-color: #aaa;
+
+    background: #151515;
+}
+
+
+#videoInput {
+    display: none;
+}
+
+
+#fileName {
+    color: #666;
+
+    font-size: 11px;
+
+    max-width: 220px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+.setting {
+    margin-top: 22px;
+
+    padding: 15px;
+
+    border: 1px solid #222;
+
+    border-radius: 5px;
+
+    background:
+        rgba(255,255,255,0.015);
+}
+
+
+.setting-title {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    color: #777;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+
+input[type="range"] {
+    width: 100%;
+
+    accent-color: white;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   STYLE BUTTONS
+========================= */
+
+.style-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+.style-btn {
+    flex: 1;
+
+    min-width: 70px;
+}
+
+
+.style-btn.active {
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 12px rgba(255,255,255,0.15);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: auto;
+
+    width: 100%;
+
+    text-align: center;
+
+    padding: 25px 15px;
+
+    color: #444;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding-top: 25px;
+    }
+
+
+    .logo {
+        letter-spacing: 5px;
+    }
+
+
+    .subtitle {
+        font-size: 10px;
+
+        letter-spacing: 3px;
+    }
+
+
+    main {
+        padding:
+            5px 12px 30px;
+    }
+
+
+    .ascii-frame {
+        width: 82vw;
+
+        max-width: none;
+
+        border-radius: 6px;
+    }
+
+
+    .button-row {
+        gap: 6px;
+    }
+
+
+    button {
+        padding:
+            9px 13px;
+
+        font-size: 10px;
+    }
+
+
+    .setting {
+        margin-top: 15px;
+
+        padding: 12px;
+    }
+}
